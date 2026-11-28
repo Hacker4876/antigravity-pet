@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title></title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div id="root">
+    <!-- Upward Popover Layer -->
+    <div id="popover-layer">
+      <!-- Quick Chat / New Conversation Popover -->
+      <div id="chat-popover" class="popover interactive hidden" role="dialog" aria-label="Быстрый чат Antigravity">
+        <div class="popover-header">
+          <div class="popover-title-row">
+            <span class="status-dot" id="ag-status-dot"></span>
+            <span class="popover-title">Antigravity</span>
+            <span class="popover-sub" id="ag-status-text">ожидание</span>
+          </div>
+          <div class="popover-actions">
+            <button id="skin-toggle-btn" class="chip-btn" title="Переключить скин">Скин</button>
+            <button class="icon-close-btn" data-close="chat" title="Закрыть">✕</button>
+          </div>
+        </div>
+
+        <form id="prompt-form" class="prompt-form">
+          <textarea
+            id="prompt-input"
+            rows="2"
+            placeholder="Новый запрос для Antigravity… (Enter — отправить)"
+          ></textarea>
+          <div class="prompt-toolbar">
+            <select id="model-select" title="Модель">
+              <option value="flash">Flash</option>
+              <option value="pro">Pro</option>
+              <option value="flash_lite">Flash Lite</option>
+            </select>
+            <button type="submit" id="send-prompt-btn" class="primary-btn">Запустить</button>
+          </div>
+          <div id="prompt-hint" class="prompt-hint hidden"></div>
+        </form>
+
+        <div class="recent-section">
+          <div class="recent-header">
+            <span>Недавние чаты</span>
+            <button id="refresh-chats-btn" class="link-btn" type="button">Обновить</button>
+          </div>
+          <div id="recent-list" class="recent-list">
+            <div class="empty-msg">Нажмите «Обновить» или отправьте задачу.</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Notifications Popover -->
+      <div id="notif-popover" class="popover interactive hidden" role="dialog" aria-label="Уведомления">
+        <div class="popover-header">
+          <div class="popover-title-row">
+            <span class="popover-title">Уведомления</span>
+          </div>
+          <div class="popover-actions">
+            <button id="clear-notifs-btn" class="chip-btn" type="button">Очистить</button>
+            <button class="icon-close-btn" data-close="notif" title="Закрыть">✕</button>
+          </div>
+        </div>
+        <div id="notif-list" class="notif-list">
+          <div class="empty-msg">Пока нет уведомлений.</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Pet Stage -->
+    <div id="pet-stage">
+      <div id="speech-bubble" class="speech-bubble hidden"></div>
+      <div id="particles-layer" aria-hidden="true"></div>
+
+      <div id="pet-hit" class="pet-hit interactive" title="Клик — погладить • Тянуть — переместить • 2× клик — сменить скин">
+        <div id="pet-wrap" class="pet-wrap state-idle"></div>
+        <div class="pet-shadow"></div>
+      </div>
+    </div>
+
+    <!-- Bottom Pill Dock (matching screenshot layout) -->
+    <div id="pill-dock" class="pill-dock interactive">
+      <button id="btn-chat" class="dock-btn" type="button" title="Новый чат / быстрый промпт">
+        <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M12 3H6a3 3 0 0 0-3 3v12a3 3 0 0 0 3 3h12a3 3 0 0 0 3-3v-6" />
+          <path d="M18.375 2.625a1.95 1.95 0 1 1 2.758 2.758L12.5 14l-3.5 1 1-3.5 8.375-8.875Z" />
+        </svg>
+      </button>
+
+      <div class="dock-divider"></div>
+
+      <button id="btn-voice" class="dock-btn" type="button" title="Голосовой ввод (ПКМ — звук вкл/выкл)">
+        <svg class="wave-svg" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+          <line class="wb wb1" x1="5" y1="10" x2="5" y2="14" />
+          <line class="wb wb2" x1="9.5" y1="7" x2="9.5" y2="17" />
+          <line class="wb wb3" x1="14.5" y1="5" x2="14.5" y2="19" />
+          <line class="wb wb4" x1="19" y1="9" x2="19" y2="15" />
+        </svg>
+      </button>
+
+      <div class="dock-divider"></div>
+
+      <button id="btn-bell" class="dock-btn" type="button" title="Уведомления">
+        <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M18 8a6 6 0 0 0-12 0c0 7-3 9-3 9h18s-3-2-3-9" />
+          <path d="M13.73 21a2 2 0 0 1-3.46 0" />
+        </svg>
+        <span id="bell-badge" class="bell-badge hidden">0</span>
+      </button>
+    </div>
+  </div>
+
+  <script src="skins.js"></script>
+  <script src="sound.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>

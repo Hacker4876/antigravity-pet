@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" width="128" height="128">
+  <defs>
+    <radialGradient id="g" cx="35%" cy="28%" r="72%">
+      <stop offset="0%" stop-color="#8cc7ff"/>
+      <stop offset="50%" stop-color="#4b89ff"/>
+      <stop offset="100%" stop-color="#1e44b5"/>
+    </radialGradient>
+  </defs>
+  <g transform="translate(12, 12) scale(0.867)">
+    <rect x="42" y="96" width="14" height="14" rx="7" fill="#3c78f5" stroke="#142254" stroke-width="2.4"/>
+    <rect x="64" y="96" width="14" height="14" rx="7" fill="#3c78f5" stroke="#142254" stroke-width="2.4"/>
+    <rect x="28" y="75" width="13" height="22" rx="6.5" transform="rotate(14 34 86)" fill="#3c78f5" stroke="#142254" stroke-width="2.4"/>
+    <rect x="78" y="75" width="13" height="22" rx="6.5" transform="rotate(-14 84 86)" fill="#3c78f5" stroke="#142254" stroke-width="2.4"/>
+    <rect x="38" y="68" width="43" height="33" rx="16" fill="url(#g)" stroke="#142254" stroke-width="2.6"/>
+    <path d="M53 81 L58 84 L53 87" fill="none" stroke="#dbeafe" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+    <line x1="61.5" y1="87.2" x2="67.5" y2="87.2" stroke="#dbeafe" stroke-width="2.2" stroke-linecap="round"/>
+    <path d="M 34 66 C 21 65, 16 52, 23 42 C 19 32, 27 21, 39 22 C 45 10, 64 9, 73 19 C 84 16, 96 25, 94 37 C 103 44, 100 59, 89 63 C 86 68, 76 70, 60 70 C 45 70, 38 68, 34 66 Z" fill="url(#g)" stroke="#142254" stroke-width="2.6" stroke-linejoin="round"/>
+    <rect x="40" y="28" width="46" height="33" rx="10" fill="#13193b" stroke="#23377a" stroke-width="1.8"/>
+    <path d="M51 39 L60 44.5 L51 50" fill="none" stroke="#7be9ff" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"/>
+    <line x1="66.5" y1="50" x2="77" y2="50" stroke="#7be9ff" stroke-width="3.2" stroke-linecap="round"/>
+  </g>
+</svg>

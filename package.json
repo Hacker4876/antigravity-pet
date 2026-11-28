@@ -1,0 +1,29 @@
+{
+  "name": "antigravity-pet",
+  "version": "1.0.0",
+  "description": "Floating Antigravity desktop companion pet with live hook reactions, quick prompt, voice input, and notifications.",
+  "main": "src/main.js",
+  "scripts": {
+    "start": "electron .",
+    "install-plugin": "node scripts/install-plugin.mjs"
+  },
+  "keywords": [
+    "antigravity",
+    "electron",
+    "desktop-pet",
+    "ai-agent",
+    "mascot",
+    "windows",
+    "hooks"
+  ],
+  "author": "Hacker4876",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/Hacker4876/antigravity-pet.git"
+  },
+  "homepage": "https://github.com/Hacker4876/antigravity-pet#readme",
+  "devDependencies": {
+    "electron": "45.5.0"
+  }
+}

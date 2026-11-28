@@ -1,0 +1,12 @@
+{
+  "name": "antigravity-pet",
+  "displayName": "Antigravity Pet",
+  "version": "1.0.0",
+  "description": "Connects the floating Antigravity Desktop Pet to live agent lifecycle hooks (thinking, tool use, errors, task completion notifications).",
+  "logo": "assets/logo.svg",
+  "suggestedPrompts": [
+    "Launch my Antigravity desktop pet",
+    "Switch my Antigravity pet skin",
+    "Check my Antigravity pet connection status"
+  ]
+}
