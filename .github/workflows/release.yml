@@ -1,0 +1,63 @@
+name: Build & Release Windows ZIP
+
+on:
+  push:
+    tags:
+      - 'v*'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  build-windows:
+    runs-on: windows-latest
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+          cache: 'npm'
+
+      - name: Install dependencies
+        run: npm ci
+
+      - name: Ensure Electron binary is present
+        shell: pwsh
+        run: |
+          if (-not (Test-Path "node_modules\electron\dist\electron.exe")) {
+            node node_modules/electron/install.js
+          }
+
+      - name: Package portable Windows x64 app
+        shell: pwsh
+        run: |
+          npx --yes @electron/packager . "Antigravity Pet" `
+            --platform=win32 `
+            --arch=x64 `
+            --electron-version=45.5.0 `
+            --out=dist `
+            --overwrite `
+            --ignore="^/(assets|plugin|scripts|dist|\.git|\.github|start-pet\.bat|start-pet\.vbs|install-and-run\.bat|install-plugin\.bat|README\.md|LICENSE)"
+
+      - name: Bundle plugin and docs into portable ZIP
+        shell: pwsh
+        run: |
+          $pkgDir = "dist\Antigravity Pet-win32-x64"
+          New-Item -ItemType Directory -Force -Path "$pkgDir\plugin\antigravity-pet" | Out-Null
+          Copy-Item -Recurse -Force "plugin\antigravity-pet\*" "$pkgDir\plugin\antigravity-pet\"
+          Copy-Item -Force "install-plugin.bat" "$pkgDir\install-plugin.bat"
+          Copy-Item -Force "README.md" "$pkgDir\README.md"
+          Compress-Archive -Path "$pkgDir\*" -DestinationPath "dist\Antigravity-Pet-Windows-x64.zip" -Force
+
+      - name: Publish GitHub Release
+        uses: softprops/action-gh-release@v2
+        with:
+          tag_name: ${{ startsWith(github.ref, 'refs/tags/') && github.ref_name || 'v1.0.0' }}
+          name: Antigravity Pet ${{ startsWith(github.ref, 'refs/tags/') && github.ref_name || 'v1.0.0' }}
+          files: dist/Antigravity-Pet-Windows-x64.zip
+          generate_release_notes: true
